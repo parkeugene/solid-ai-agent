@@ -1,4 +1,5 @@
 import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { ChatMessage as ChatMessageType } from '../types';
 import { FilePreview } from './FilePreview';
 
@@ -20,11 +21,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
         )}
         {message.content && (
           <div className="message-text">
-            {isUser ? (
-              message.content
-            ) : (
-              <Markdown>{message.content}</Markdown>
-            )}
+            <Markdown remarkPlugins={[remarkGfm]}>{message.content}</Markdown>
           </div>
         )}
         <div className="message-time">

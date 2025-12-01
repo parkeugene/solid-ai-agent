@@ -1,0 +1,123 @@
+{
+  "checkupDate": "2024-11-15",
+  "institution": "서울대학교병원",
+  "personalInfo": {
+    "name": "홍길동",
+    "birthDate": "1985-03-20",
+    "gender": "남성",
+    "height": 175,
+    "weight": 72
+  },
+  "vitalSigns": {
+    "bloodPressure": {
+      "systolic": 128,
+      "diastolic": 82,
+      "unit": "mmHg",
+      "status": "정상"
+    },
+    "pulse": {
+      "value": 72,
+      "unit": "bpm",
+      "status": "정상"
+    }
+  },
+  "bloodTest": {
+    "hemoglobin": {
+      "value": 15.2,
+      "unit": "g/dL",
+      "normalRange": "13.0-17.0",
+      "status": "정상"
+    },
+    "fastingGlucose": {
+      "value": 105,
+      "unit": "mg/dL",
+      "normalRange": "70-100",
+      "status": "경계"
+    },
+    "totalCholesterol": {
+      "value": 215,
+      "unit": "mg/dL",
+      "normalRange": "0-200",
+      "status": "주의"
+    },
+    "hdlCholesterol": {
+      "value": 48,
+      "unit": "mg/dL",
+      "normalRange": "40-60",
+      "status": "정상"
+    },
+    "ldlCholesterol": {
+      "value": 138,
+      "unit": "mg/dL",
+      "normalRange": "0-130",
+      "status": "경계"
+    },
+    "triglycerides": {
+      "value": 165,
+      "unit": "mg/dL",
+      "normalRange": "0-150",
+      "status": "경계"
+    },
+    "ast": {
+      "value": 28,
+      "unit": "U/L",
+      "normalRange": "0-40",
+      "status": "정상"
+    },
+    "alt": {
+      "value": 35,
+      "unit": "U/L",
+      "normalRange": "0-40",
+      "status": "정상"
+    },
+    "creatinine": {
+      "value": 1.0,
+      "unit": "mg/dL",
+      "normalRange": "0.7-1.3",
+      "status": "정상"
+    },
+    "uricAcid": {
+      "value": 7.2,
+      "unit": "mg/dL",
+      "normalRange": "3.5-7.0",
+      "status": "경계"
+    }
+  },
+  "bodyComposition": {
+    "bmi": {
+      "value": 23.5,
+      "status": "정상",
+      "normalRange": "18.5-24.9"
+    },
+    "bodyFatPercentage": {
+      "value": 22.5,
+      "unit": "%",
+      "status": "정상"
+    },
+    "waistCircumference": {
+      "value": 86,
+      "unit": "cm",
+      "status": "경계"
+    }
+  },
+  "cancerScreening": {
+    "stomachCancer": {
+      "method": "위내시경",
+      "result": "정상",
+      "findings": "만성 표재성 위염"
+    },
+    "colonCancer": {
+      "method": "분변잠혈검사",
+      "result": "음성"
+    }
+  },
+  "summary": {
+    "overallResult": "경계",
+    "recommendations": [
+      "공복혈당 경계 수치로 당뇨 예방을 위한 식이조절 필요",
+      "콜레스테롤 수치 개선을 위한 운동 권장",
+      "요산 수치 경계로 수분 섭취 증가 권장",
+      "6개월 후 재검사 권장"
+    ]
+  }
+}

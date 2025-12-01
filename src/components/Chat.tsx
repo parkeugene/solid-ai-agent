@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { ChatMessage as ChatMessageType, ChatSession, FileAttachment } from '../types';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
@@ -13,6 +14,7 @@ import {
   ensureChatContainer
 } from '../services/solidStorage';
 import { uploadFileToPod } from '../services/solidFileStorage';
+import { getHealthAnalysisPrompt } from '../services/healthDataService';
 
 interface ChatProps {
   loggedIn: boolean;
@@ -28,6 +30,7 @@ export function Chat({ loggedIn }: ChatProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [streamingContent, setStreamingContent] = useState('');
   const [ollamaReady, setOllamaReady] = useState(false);
+  const [systemPrompt, setSystemPrompt] = useState<string | undefined>();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -131,9 +134,16 @@ export function Chat({ loggedIn }: ChatProps) {
     setStreamingContent('');
 
     try {
-      const response = await sendMessage(updatedMessages, (chunk) => {
-        setStreamingContent((prev) => prev + chunk);
-      });
+      const response = await sendMessage(
+        updatedMessages,
+        (chunk) => {
+          setStreamingContent((prev) => prev + chunk);
+        },
+        systemPrompt
+      );
+
+      // Clear system prompt after use
+      setSystemPrompt(undefined);
 
       const assistantMessage: ChatMessageType = {
         id: generateId(),
@@ -165,6 +175,32 @@ export function Chat({ loggedIn }: ChatProps) {
       alert('메시지 전송에 실패했습니다. Ollama가 실행 중인지 확인해주세요.');
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleHealthAnalyze = async (checkupData: string) => {
+    // Set system prompt for health analysis
+    setSystemPrompt(getHealthAnalysisPrompt());
+
+    const userMessage = `다음은 제 건강검진 결과입니다. 분석하고 건강 조언을 해주세요.\n\n${checkupData}`;
+
+    if (!currentSession) {
+      // Create new session for health analysis
+      const newSession: ChatSession = {
+        id: generateId(),
+        title: '건강검진 분석',
+        messages: [],
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      setCurrentSession(newSession);
+
+      // Wait for state update and then send message
+      setTimeout(() => {
+        handleSendMessage(userMessage);
+      }, 100);
+    } else {
+      handleSendMessage(userMessage);
     }
   };
 
@@ -218,14 +254,19 @@ export function Chat({ loggedIn }: ChatProps) {
                   <div className="message-avatar">🤖</div>
                   <div className="message-content">
                     <div className="message-text">
-                      <Markdown>{streamingContent}</Markdown>
+                      <Markdown remarkPlugins={[remarkGfm]}>{streamingContent}</Markdown>
                     </div>
                   </div>
                 </div>
               )}
               <div ref={messagesEndRef} />
             </div>
-            <ChatInput onSend={handleSendMessage} disabled={isLoading} />
+            <ChatInput
+              onSend={handleSendMessage}
+              onHealthAnalyze={handleHealthAnalyze}
+              disabled={isLoading}
+              loggedIn={loggedIn}
+            />
           </>
         )}
       </div>

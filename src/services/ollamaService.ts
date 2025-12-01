@@ -49,9 +49,21 @@ function extractBase64Images(attachments?: FileAttachment[]): string[] {
 
 export async function sendMessage(
   messages: ChatMessage[],
-  onStream?: (chunk: string) => void
+  onStream?: (chunk: string) => void,
+  systemPrompt?: string
 ): Promise<string> {
-  const ollamaMessages: OllamaMessage[] = messages.map((msg) => {
+  const ollamaMessages: OllamaMessage[] = [];
+
+  // Add system prompt if provided
+  if (systemPrompt) {
+    ollamaMessages.push({
+      role: 'system',
+      content: systemPrompt
+    });
+  }
+
+  // Add user/assistant messages
+  for (const msg of messages) {
     const content = buildMessageContent(msg.content, msg.attachments);
     const images = extractBase64Images(msg.attachments);
 
@@ -64,8 +76,8 @@ export async function sendMessage(
       ollamaMsg.images = images;
     }
 
-    return ollamaMsg;
-  });
+    ollamaMessages.push(ollamaMsg);
+  }
 
   const response = await fetch(`${OLLAMA_BASE_URL}/api/chat`, {
     method: 'POST',

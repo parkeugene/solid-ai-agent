@@ -2,13 +2,16 @@ import { useState, KeyboardEvent } from 'react';
 import { FileAttachment } from '../types';
 import { FileUpload } from './FileUpload';
 import { FilePreview } from './FilePreview';
+import { HealthCheckupButton } from './HealthCheckupButton';
 
 interface ChatInputProps {
   onSend: (message: string, attachments?: FileAttachment[]) => void;
+  onHealthAnalyze?: (checkupData: string) => void;
   disabled?: boolean;
+  loggedIn?: boolean;
 }
 
-export function ChatInput({ onSend, disabled }: ChatInputProps) {
+export function ChatInput({ onSend, onHealthAnalyze, disabled, loggedIn = false }: ChatInputProps) {
   const [input, setInput] = useState('');
   const [attachments, setAttachments] = useState<FileAttachment[]>([]);
 
@@ -44,6 +47,13 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
       />
       <div className="chat-input">
         <FileUpload onFilesSelected={handleFilesSelected} disabled={disabled} />
+        {onHealthAnalyze && (
+          <HealthCheckupButton
+            onAnalyze={onHealthAnalyze}
+            disabled={disabled}
+            loggedIn={loggedIn}
+          />
+        )}
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
